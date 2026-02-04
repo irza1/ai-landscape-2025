@@ -1,0 +1,2478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Landscape 2025: From Chatbots to Autonomous Agents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiempos+Headline:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+      :root {
+        --primary: #1a1a2e;
+        --secondary: #16213e;
+        --accent: #0f3460;
+        --text: #e94560;
+        --muted: #f5f5f5;
+        --border: #e5e7eb;
+      }
+
+      .font-tiempos {
+        font-family: "Tiempos Headline", serif;
+      }
+      .font-inter {
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--muted) 0%, #fafafa 100%);
+        color: var(--primary);
+      }
+
+      .toc-fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-right: 1px solid var(--border);
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 2rem 1.5rem;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        min-height: 100vh;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .bento-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .bento-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .citation-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 1px dotted var(--accent);
+      }
+
+      .citation-link:hover {
+        background: rgba(15, 52, 96, 0.1);
+        border-radius: 4px;
+        padding: 2px 4px;
+      }
+
+      .performance-bar {
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #e94560 0%, #16213e 100%);
+      }
+
+      @media (max-width: 1024px) {
+        .toc-fixed {
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+        }
+
+        .toc-fixed.open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .toc-fixed {
+          width: 100%;
+        }
+      }
+
+      .section-divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--border) 50%,
+          transparent 100%
+        );
+        margin: 4rem 0;
+      }
+
+      .pull-quote {
+        font-size: 1.25rem;
+        font-style: italic;
+        color: var(--accent);
+        border-left: 4px solid var(--text);
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .mermaid-container {
+        display: flex;
+        justify-content: center;
+        min-height: 300px;
+        max-height: 800px;
+        background: #ffffff;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 30px;
+        margin: 30px 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mermaid-container .mermaid {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        cursor: grab;
+        transition: transform 0.3s ease;
+        transform-origin: center center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        touch-action: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      .mermaid-container .mermaid svg {
+        max-width: 100%;
+        height: 100%;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .mermaid-container .mermaid:active {
+        cursor: grabbing;
+      }
+
+      .mermaid-container.zoomed .mermaid {
+        height: 100%;
+        width: 100%;
+        cursor: grab;
+      }
+
+      .mermaid-controls {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        display: flex;
+        gap: 10px;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 8px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .mermaid-control-btn {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #374151;
+        font-size: 14px;
+        min-width: 36px;
+        height: 36px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mermaid-control-btn:hover {
+        background: #f8fafc;
+        border-color: #3b82f6;
+        color: #3b82f6;
+        transform: translateY(-1px);
+      }
+
+      .mermaid-control-btn:active {
+        transform: scale(0.95);
+      }
+
+      @media (max-width: 1024px) {
+        .mermaid-control-btn:not(.reset-zoom) {
+          display: none;
+        }
+        .mermaid-controls {
+          top: auto;
+          bottom: 15px;
+          right: 15px;
+        }
+      }
+    </style>
+    <base target="_blank" />
+  </head>
+
+  <body class="font-inter">
+    <!-- Mobile TOC Toggle -->
+    <button
+      id="toc-toggle"
+      class="fixed top-4 left-4 z-1100 p-2 bg-white rounded-lg shadow-lg lg:hidden"
+    >
+      <i class="fas fa-bars text-gray-700"></i>
+    </button>
+
+    <!-- Fixed Table of Contents -->
+    <nav id="toc" class="toc-fixed">
+      <div class="mb-6">
+        <h3 class="font-tiempos text-lg font-bold text-gray-800 mb-4">
+          Contents
+        </h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="#executive-summary" class="citation-link"
+              >1. Executive Summary</a
+            >
+          </li>
+          <li>
+            <a href="#company-breakdown" class="citation-link"
+              >2. Company Breakdown</a
+            >
+            <ul class="ml-4 mt-1 space-y-1">
+              <li>
+                <a href="#openai" class="citation-link text-xs">2.1 OpenAI</a>
+              </li>
+              <li>
+                <a href="#google-deepmind" class="citation-link text-xs"
+                  >2.2 Google DeepMind</a
+                >
+              </li>
+              <li>
+                <a href="#anthropic" class="citation-link text-xs"
+                  >2.3 Anthropic</a
+                >
+              </li>
+              <li>
+                <a href="#moonshot" class="citation-link text-xs"
+                  >2.4 Moonshot AI</a
+                >
+              </li>
+              <li>
+                <a href="#meta" class="citation-link text-xs">2.5 Meta</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="#technology-analysis" class="citation-link"
+              >3. Technology Analysis</a
+            >
+          </li>
+          <li>
+            <a href="#comparative-analysis" class="citation-link"
+              >4. Comparative Analysis</a
+            >
+          </li>
+          <li>
+            <a href="#breakthrough-year" class="citation-link"
+              >5. Breakthrough of the Year</a
+            >
+          </li>
+          <li>
+            <a href="#market-positioning" class="citation-link"
+              >6. Market Positioning</a
+            >
+          </li>
+          <li>
+            <a href="#forward-looking" class="citation-link"
+              >7. Forward Looking</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-gray-200">
+        <p class="text-xs text-gray-500 mb-2">Key Metrics</p>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between">
+            <span>Performance Gap</span>
+            <span class="font-medium">&lt;5%</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Cost Reduction</span>
+            <span class="font-medium">10-100x</span>
+          </div>
+          <div class="flex justify-between">
+            <span>MoE Activation</span>
+            <span class="font-medium">3.2%</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section
+        class="px-4 md:px-8 py-8 md:py-16 bg-gradient-to-br from-gray-50 to-white"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div class="hero-grid">
+            <div class="space-y-6">
+              <div
+                class="inline-block px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-medium"
+              >
+                Critical Inflection Point
+              </div>
+
+              <h1
+                class="font-tiempos text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+              >
+                <span class="block text-gray-900">The Great Convergence:</span>
+                <span class="block italic text-indigo-600"
+                  >How Open-Weight Models Closed the Performance Gap in
+                  2025</span
+                >
+              </h1>
+
+              <p class="text-xl text-gray-600 leading-relaxed">
+                An analysis of the transformative year when sparse Mixture of
+                Experts architectures democratized AI capabilities, reducing
+                inference costs 10-100x while achieving near-parity with
+                proprietary models.
+              </p>
+
+              <div class="flex items-center space-x-6 text-sm text-gray-500">
+                <span
+                  ><i class="fas fa-chart-line mr-2"></i>Performance
+                  Analysis</span
+                >
+                <span
+                  ><i class="fas fa-microscope mr-2"></i>Technical Deep
+                  Dive</span
+                >
+                <span
+                  ><i class="fas fa-trending-up mr-2"></i>Market
+                  Intelligence</span
+                >
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bento-card">
+                <img
+                  src="https://kimi-img.moonshot.cn/pub/icon/spinner.svg"
+                  alt="Abstract representation of AI technology"
+                  class="w-full h-32 object-cover rounded-lg mb-4"
+                  size="small"
+                  aspect="wide"
+                  query="abstract AI technology"
+                  referrerpolicy="no-referrer"
+                />
+                <h3 class="font-semibold text-lg mb-2">Key Finding</h3>
+                <p class="text-gray-600 text-sm">
+                  Performance gap between open and closed models narrows to
+                  &lt;5% on major benchmarks
+                </p>
+              </div>
+
+              <div class="bento-card">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-medium text-gray-600"
+                    >MoE Efficiency</span
+                  >
+                  <span class="text-lg font-bold text-indigo-600">3.2%</span>
+                </div>
+                <div class="performance-bar mt-2" style="width: 32%"></div>
+                <p class="text-xs text-gray-500 mt-1">
+                  Kimi K2.5 activation rate
+                </p>
+              </div>
+
+              <div class="bento-card">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-medium text-gray-600"
+                    >Cost Reduction</span
+                  >
+                  <span class="text-lg font-bold text-green-600">100x</span>
+                </div>
+                <div
+                  class="performance-bar mt-2"
+                  style="
+                    width: 100%;
+                    background: linear-gradient(
+                      90deg,
+                      #10b981 0%,
+                      #059669 100%
+                    );
+                  "
+                ></div>
+                <p class="text-xs text-gray-500 mt-1">From 2022 to 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="px-8 py-16 bg-white">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-8">
+            Executive Summary
+          </h2>
+
+          <div class="pull-quote">
+            "2025 marks a critical inflection point in AI evolution: the
+            transition from passive chatbots to reliable autonomous agents,
+            dramatic convergence between open-weight and closed-weight models,
+            and the democratization of access through 10-100x inference cost
+            reduction."
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mt-8">
+            <div class="space-y-6">
+              <h3 class="font-tiempos text-2xl font-bold">
+                Landscape Transformation
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                The year 2025 witnessed an unprecedented convergence in AI
+                capabilities.
+                <a
+                  href="https://overchat.ai/ai-hub/gpt-5-2"
+                  class="citation-link"
+                  >OpenAI's GPT-5.2</a
+                >
+                achieved human-expert level performance across key benchmarks,
+                while
+                <a
+                  href="https://www.kimi.com/blog/kimi-k2-5.html"
+                  class="citation-link"
+                  >Moonshot AI's Kimi K2.5</a
+                >
+                delivered 96.1% of GPT-5.2's performance at just 17% of the
+                cost.
+              </p>
+
+              <p class="text-gray-700 leading-relaxed">
+                This convergence was driven by the maturation of
+                <strong>Mixture of Experts (MoE) architectures</strong>, with
+                models like
+                <a
+                  href="https://artificialanalysis.ai/downloads/state-of-ai/2025/Artificial-Analysis-State-of-AI-Q1-2025-Highlights-Report.pdf"
+                  class="citation-link"
+                  >Llama 4 Maverick activating only 4.2% of its 402B
+                  parameters</a
+                >, while
+                <a
+                  href="https://www.codecademy.com/article/kimi-k-2-5-complete-guide-to-moonshots-ai-model"
+                  class="citation-link"
+                  >Kimi K2.5 achieved 3.2% activation rate</a
+                >.
+              </p>
+            </div>
+
+            <div class="space-y-6">
+              <h3 class="font-tiempos text-2xl font-bold">
+                Economic Implications
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                The economics of AI have been fundamentally transformed.
+                <a
+                  href="https://overchat.ai/ai-hub/gpt-5-2"
+                  class="citation-link"
+                  >DeepSeek V3.2</a
+                >
+                demonstrated that frontier-level performance could be achieved
+                with training costs under $6 million, while
+                <a
+                  href="https://collabnix.com/the-top-10-ai-models-every-developer-should-know-in-2025-a-comprehensive-guide/"
+                  class="citation-link"
+                  >Cohere's Command R7B</a
+                >
+                offers API access at just $0.0375 per million tokens.
+              </p>
+
+              <p class="text-gray-700 leading-relaxed">
+                This democratization has expanded AI adoption to price-sensitive
+                markets and enabled sovereign AI deployments, challenging the
+                proprietary model advantage that dominated the industry just two
+                years prior.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-12 p-6 bg-blue-50 rounded-lg">
+            <h4 class="font-bold text-lg mb-4">Key Strategic Shifts</h4>
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+              <div>
+                <h5 class="font-semibold mb-2">OpenAI</h5>
+                <p class="text-gray-600">
+                  Pivot to enterprise agentic workflows with GPT-5.2's
+                  professional knowledge work focus
+                </p>
+              </div>
+              <div>
+                <h5 class="font-semibold mb-2">Google</h5>
+                <p class="text-gray-600">
+                  Full-stack integration leveraging 2B Search users and TPU
+                  optimization
+                </p>
+              </div>
+              <div>
+                <h5 class="font-semibold mb-2">Anthropic</h5>
+                <p class="text-gray-600">
+                  Safety-first positioning with Computer Use and multi-cloud
+                  availability
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Company Breakdown -->
+      <section id="company-breakdown" class="px-8 py-16">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-12">
+            Company Breakdown
+          </h2>
+
+          <!-- OpenAI Deep Dive -->
+          <div id="openai" class="mb-16">
+            <h3 class="font-tiempos text-3xl font-bold mb-8">
+              OpenAI: Pivot to Enterprise Agentic Workflows
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-bold text-xl mb-4">
+                  GPT-5.2: The "Code Red Response"
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Released in December 2025 as a
+                  <a
+                    href="https://www.unifiedaihub.com/ai-news/openai-launches-gpt-5-2-most-advanced-ai-model-for-professional-work"
+                    class="citation-link"
+                    >"Code Red response"</a
+                  >
+                  to competitive pressure, GPT-5.2 marked OpenAI's strategic
+                  pivot from consumer to professional knowledge work.
+                </p>
+
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                  <h5 class="font-semibold mb-2">
+                    Key Technical Breakthroughs
+                  </h5>
+                  <ul class="text-sm space-y-1 text-gray-700">
+                    <li>
+                      • RL training on real-world PRs for coding dominance
+                    </li>
+                    <li>• 30% hallucination reduction (8.8% → 6.2%)</li>
+                    <li>
+                      • Test-time compute scaling with 8K-96K thinking budgets
+                    </li>
+                    <li>• Dual-mode architecture (Instant vs Thinking)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-xl mb-4">Benchmark Dominance</h4>
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm">GDPval (Professional Knowledge)</span>
+                    <span class="font-bold text-green-600">70.9%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm">SWE-Bench Verified</span>
+                    <span class="font-bold text-green-600">80.0%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm">AIME 2025</span>
+                    <span class="font-bold text-green-600">100.0%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm">ARC-AGI-2</span>
+                    <span class="font-bold text-green-600">86.2%</span>
+                  </div>
+                </div>
+
+                <p class="text-xs text-gray-500 mt-3">
+                  Sources:
+                  <a
+                    href="https://overchat.ai/ai-hub/gpt-5-2"
+                    class="citation-link"
+                    >OpenAI Benchmark Reports</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Google DeepMind -->
+          <div id="google-deepmind" class="mb-16">
+            <h3 class="font-tiempos text-3xl font-bold mb-8">
+              Google DeepMind: Full-Stack Vertical Integration
+            </h3>
+
+            <div
+              class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg mb-6"
+            >
+              <h4 class="font-bold text-xl mb-4">
+                Gemini 3 Pro: Breaking the 1500 Barrier
+              </h4>
+              <p class="text-gray-700 mb-4">
+                <a
+                  href="https://bdtechtalks.com/2025/11/18/google-gemini-3-0-pro/"
+                  class="citation-link"
+                  >Gemini 3 Pro became the first model to break the 1500 Elo
+                  barrier on LMArena</a
+                >, achieving 1501 and demonstrating Google's strategic advantage
+                through full-stack control.
+              </p>
+
+              <div class="grid md:grid-cols-3 gap-4 mt-4">
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-indigo-600">2x</div>
+                  <div class="text-sm text-gray-600">Faster vs Gemini 2.5</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-indigo-600">128</div>
+                  <div class="text-sm text-gray-600">Tokens/sec output</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-indigo-600">2B</div>
+                  <div class="text-sm text-gray-600">Instant Search users</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h5 class="font-semibold mb-3">
+                  Native Multimodal Capabilities
+                </h5>
+                <ul class="text-sm space-y-2 text-gray-700">
+                  <li>• Video-to-code conversion from demonstrations</li>
+                  <li>• Affective dialogue with emotion matching</li>
+                  <li>• End-to-end audio-video-text integration</li>
+                  <li>• #1 rankings on MMMU-Pro, MathVision, VideoMMMU</li>
+                </ul>
+              </div>
+              <div>
+                <h5 class="font-semibold mb-3">Strategic Distribution</h5>
+                <ul class="text-sm space-y-2 text-gray-700">
+                  <li>• Instant deployment to 2B Search users</li>
+                  <li>• 650M Gemini App users</li>
+                  <li>• 13M developers through Vertex AI</li>
+                  <li>• Workspace integration with 9M+ customers</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Anthropic -->
+          <div id="anthropic" class="mb-16">
+            <h3 class="font-tiempos text-3xl font-bold mb-8">
+              Anthropic: Safety-First Agentic Reliability
+            </h3>
+
+            <div class="bg-red-50 border border-red-200 p-6 rounded-lg">
+              <h4 class="font-bold text-xl mb-4">
+                Claude 4.5: The Safety Premium
+              </h4>
+              <p class="text-gray-700 mb-4">
+                <a
+                  href="https://www.anthropic.com/news/claude-sonnet-4-5"
+                  class="citation-link"
+                  >Claude 4.5 established new benchmarks for reliability</a
+                >
+                with 80.9% SWE-Bench Verified and the industry's lowest
+                hallucination rates, commanding premium pricing for
+                safety-critical applications.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6 mt-4">
+                <div>
+                  <h5 class="font-semibold mb-2">Computer Use Excellence</h5>
+                  <div class="text-2xl font-bold text-red-600 mb-1">61.4%</div>
+                  <div class="text-sm text-gray-600 mb-2">
+                    OSWorld Benchmark
+                  </div>
+                  <p class="text-xs text-gray-500">
+                    30+ hour autonomous operation capability with checkpoints
+                  </p>
+                </div>
+                <div>
+                  <h5 class="font-semibold mb-2">Premium Positioning</h5>
+                  <div class="text-2xl font-bold text-red-600 mb-1">
+                    $15/$75
+                  </div>
+                  <div class="text-sm text-gray-600 mb-2">
+                    Per million tokens
+                  </div>
+                  <p class="text-xs text-gray-500">
+                    Highest pricing justified by reliability and safety
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Moonshot AI -->
+          <div id="moonshot" class="mb-16">
+            <h3 class="font-tiempos text-3xl font-bold mb-8">
+              Moonshot AI: Disruptive Price Leadership
+            </h3>
+
+            <div class="bg-green-50 border border-green-200 p-6 rounded-lg">
+              <h4 class="font-bold text-xl mb-4">
+                Kimi K2.5: The Great Disruptor
+              </h4>
+              <p class="text-gray-700 mb-4">
+                <a
+                  href="https://www.codecademy.com/article/kimi-k-2-5-complete-guide-to-moonshots-ai-model"
+                  class="citation-link"
+                  >Kimi K2.5 challenged fundamental assumptions about AI
+                  economics</a
+                >, delivering frontier performance at 76% lower cost than Claude
+                4.5 with open-weights availability.
+              </p>
+
+              <div class="grid md:grid-cols-3 gap-4 mt-4">
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-green-600">$0.60</div>
+                  <div class="text-sm text-gray-600">Input / 1M tokens</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-green-600">3.2%</div>
+                  <div class="text-sm text-gray-600">Activation rate</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-green-600">96.1%</div>
+                  <div class="text-sm text-gray-600">AIME 2025 performance</div>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <h5 class="font-semibold mb-2">Unique Differentiators</h5>
+                <ul class="text-sm space-y-1 text-gray-700">
+                  <li>
+                    • Agent Swarm with 100 parallel agents and 1,500+
+                    coordinated tool calls
+                  </li>
+                  <li>
+                    • Modified MIT License for self-hosting and fine-tuning
+                  </li>
+                  <li>• #1 on Humanity's Last Exam with tools (50.2%)</li>
+                  <li>• #1 on BrowseComp web browsing (74.9%)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta -->
+          <div id="meta" class="mb-16">
+            <h3 class="font-tiempos text-3xl font-bold mb-8">
+              Meta: Infrastructure Dominance Strategy
+            </h3>
+
+            <div class="bg-purple-50 border border-purple-200 p-6 rounded-lg">
+              <h4 class="font-bold text-xl mb-4">
+                Llama 4 Family: Maximum Flexibility
+              </h4>
+              <p class="text-gray-700 mb-4">
+                <a
+                  href="https://felloai.com/the-best-ai-of-november-2025/"
+                  class="citation-link"
+                  >Meta's Llama 4 family prioritized infrastructure control</a
+                >
+                over direct monetization, with Llama 4 Scout offering an
+                industry-maximum 10M context window.
+              </p>
+
+              <div class="grid md:grid-cols-3 gap-4 mt-4">
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-purple-600">10M</div>
+                  <div class="text-sm text-gray-600">Context window</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-purple-600">4.2%</div>
+                  <div class="text-sm text-gray-600">Maverick activation</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-purple-600">RTX 4090</div>
+                  <div class="text-sm text-gray-600">
+                    Consumer GPU deployable
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <h5 class="font-semibold mb-2">Strategic Positioning</h5>
+                <p class="text-sm text-gray-700">
+                  No direct API—distribution through partner clouds (Oracle,
+                  AWS) and self-hosting reflects belief that infrastructure
+                  control drives mass adoption. Focus on influencing standards
+                  and building ecosystem rather than immediate monetization.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Technology Analysis -->
+      <section id="technology-analysis" class="px-8 py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-12">
+            Technology & Innovation Analysis
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- MoE Maturation -->
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+              <h3 class="font-tiempos text-2xl font-bold mb-4">
+                Mixture of Experts Maturation
+              </h3>
+              <p class="text-gray-700 mb-4">
+                2025 marked the definitive transition to MoE architectures, with
+                activation rates dropping below 5% for optimal efficiency.
+              </p>
+
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Kimi K2.5</span>
+                  <span class="font-bold text-indigo-600">3.2%</span>
+                </div>
+                <div class="performance-bar" style="width: 32%"></div>
+
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Llama 4 Maverick</span>
+                  <span class="font-bold text-indigo-600">4.2%</span>
+                </div>
+                <div class="performance-bar" style="width: 42%"></div>
+
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">DeepSeek V3.2</span>
+                  <span class="font-bold text-indigo-600">5.5%</span>
+                </div>
+                <div class="performance-bar" style="width: 55%"></div>
+              </div>
+
+              <p class="text-xs text-gray-500 mt-3">
+                Data from
+                <a
+                  href="https://artificialanalysis.ai/downloads/state-of-ai/2025/Artificial-Analysis-State-of-AI-Q1-2025-Highlights-Report.pdf"
+                  class="citation-link"
+                  >Artificial Analysis State of AI Report</a
+                >
+              </p>
+            </div>
+
+            <!-- Reasoning Evolution -->
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+              <h3 class="font-tiempos text-2xl font-bold mb-4">
+                Reasoning & Agentic AI
+              </h3>
+              <p class="text-gray-700 mb-4">
+                The shift from chatbots to task execution systems drove
+                innovation in extended thinking modes and autonomous agents.
+              </p>
+
+              <div class="space-y-4">
+                <div class="border-l-4 border-blue-500 pl-4">
+                  <h4 class="font-semibold">Extended Thinking</h4>
+                  <p class="text-sm text-gray-600">
+                    8K-96K token budgets with user-controllable allocation
+                  </p>
+                </div>
+
+                <div class="border-l-4 border-green-500 pl-4">
+                  <h4 class="font-semibold">Agentic Capabilities</h4>
+                  <p class="text-sm text-gray-600">
+                    Claude Computer Use (61.4% OSWorld), Kimi Agent Swarm (100
+                    agents)
+                  </p>
+                </div>
+
+                <div class="border-l-4 border-purple-500 pl-4">
+                  <h4 class="font-semibold">Tool Integration</h4>
+                  <p class="text-sm text-gray-600">
+                    1,500+ coordinated tool calls, native function calling
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multimodal Capabilities -->
+          <div class="bg-white p-8 rounded-lg shadow-sm mb-8">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Multimodal Capabilities: Native vs Adapter-Based
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-bold text-lg mb-4 text-indigo-600">
+                  Native Multimodality (Gemini 3, Kimi K2.5)
+                </h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    End-to-end training without adapter bottlenecks
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    Video-to-code conversion capabilities
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    Affective dialogue with emotion matching
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    Seamless cross-modal reasoning
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-lg mb-4 text-orange-600">
+                  Adapter-Based (Claude 4.5)
+                </h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li class="flex items-start">
+                    <i class="fas fa-plus text-blue-500 mr-2 mt-1"></i>
+                    Simpler implementation and optimization
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-minus text-red-500 mr-2 mt-1"></i>
+                    Bottleneck in cross-modal reasoning
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-minus text-red-500 mr-2 mt-1"></i>
+                    Limited video/audio processing capabilities
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-minus text-red-500 mr-2 mt-1"></i>
+                    Separate training pipelines required
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Efficiency Breakthroughs -->
+          <div class="bg-white p-8 rounded-lg shadow-sm">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Efficiency Breakthroughs
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <i class="fas fa-compress text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">Model Compression</h4>
+                <p class="text-sm text-gray-600">
+                  INT4/INT8 quantization enabling consumer GPU deployment
+                </p>
+                <div class="text-lg font-bold text-blue-600 mt-2">2-4x</div>
+                <div class="text-xs text-gray-500">Speed improvement</div>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <i class="fas fa-rocket text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">Inference Optimization</h4>
+                <p class="text-sm text-gray-600">
+                  Speculative decoding and continuous batching
+                </p>
+                <div class="text-lg font-bold text-green-600 mt-2">3x</div>
+                <div class="text-xs text-gray-500">Throughput increase</div>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <i class="fas fa-microchip text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">Hardware-Software Co-design</h4>
+                <p class="text-sm text-gray-600">
+                  TPU optimization and specialized inference chips
+                </p>
+                <div class="text-lg font-bold text-purple-600 mt-2">2x</div>
+                <div class="text-xs text-gray-500">Google TPU advantage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Comparative Analysis -->
+      <section id="comparative-analysis" class="px-8 py-16 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-12">
+            Comparative Analysis – Battle of the Models
+          </h2>
+
+          <!-- Performance Matrix -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Performance Matrix
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b-2 border-gray-200">
+                    <th class="text-left py-3 px-4 font-semibold">Model</th>
+                    <th class="text-center py-3 px-4 font-semibold">
+                      Parameters
+                    </th>
+                    <th class="text-center py-3 px-4 font-semibold">Context</th>
+                    <th class="text-center py-3 px-4 font-semibold">
+                      MMLU-Pro
+                    </th>
+                    <th class="text-center py-3 px-4 font-semibold">
+                      AIME 2025
+                    </th>
+                    <th class="text-center py-3 px-4 font-semibold">
+                      SWE-Bench
+                    </th>
+                    <th class="text-center py-3 px-4 font-semibold">Speed</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  <tr class="bg-yellow-50">
+                    <td class="py-3 px-4 font-medium">GPT-5.2</td>
+                    <td class="py-3 px-4 text-center">~1.8T</td>
+                    <td class="py-3 px-4 text-center">128K-400K</td>
+                    <td class="py-3 px-4 text-center">86.7%</td>
+                    <td class="py-3 px-4 text-center font-bold text-green-600">
+                      100.0%
+                    </td>
+                    <td class="py-3 px-4 text-center font-bold text-green-600">
+                      80.0%
+                    </td>
+                    <td class="py-3 px-4 text-center">~150+ t/s</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium">Gemini 3 Pro</td>
+                    <td class="py-3 px-4 text-center">~1.5T</td>
+                    <td class="py-3 px-4 text-center font-bold text-blue-600">
+                      1M-2M
+                    </td>
+                    <td class="py-3 px-4 text-center font-bold text-blue-600">
+                      90.1%
+                    </td>
+                    <td class="py-3 px-4 text-center">95-100%</td>
+                    <td class="py-3 px-4 text-center">76.2%</td>
+                    <td class="py-3 px-4 text-center font-bold text-blue-600">
+                      ~100+ t/s
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium">Claude 4.5 Opus</td>
+                    <td class="py-3 px-4 text-center">~500B</td>
+                    <td class="py-3 px-4 text-center">200K-1M</td>
+                    <td class="py-3 px-4 text-center">89.3%</td>
+                    <td class="py-3 px-4 text-center">88-92.8%</td>
+                    <td class="py-3 px-4 text-center font-bold text-green-600">
+                      80.9%
+                    </td>
+                    <td class="py-3 px-4 text-center text-red-600">~63 t/s</td>
+                  </tr>
+                  <tr class="bg-green-50">
+                    <td class="py-3 px-4 font-medium">Kimi K2.5</td>
+                    <td class="py-3 px-4 text-center">32B/1T</td>
+                    <td class="py-3 px-4 text-center">256K-2M</td>
+                    <td class="py-3 px-4 text-center">87.1%</td>
+                    <td class="py-3 px-4 text-center font-bold text-green-600">
+                      96.1%
+                    </td>
+                    <td class="py-3 px-4 text-center">76.8%</td>
+                    <td class="py-3 px-4 text-center">Fast</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium">Llama 4 Maverick</td>
+                    <td class="py-3 px-4 text-center">17B/400B</td>
+                    <td class="py-3 px-4 text-center">128K-256K</td>
+                    <td class="py-3 px-4 text-center">~85%</td>
+                    <td class="py-3 px-4 text-center">~90%</td>
+                    <td class="py-3 px-4 text-center">~75%</td>
+                    <td class="py-3 px-4 text-center">Fast</td>
+                  </tr>
+                  <tr class="bg-purple-50">
+                    <td class="py-3 px-4 font-medium">Llama 4 Scout</td>
+                    <td class="py-3 px-4 text-center">17B/109B</td>
+                    <td class="py-3 px-4 text-center font-bold text-purple-600">
+                      10M
+                    </td>
+                    <td class="py-3 px-4 text-center">~82%</td>
+                    <td class="py-3 px-4 text-center">~85%</td>
+                    <td class="py-3 px-4 text-center">~70%</td>
+                    <td class="py-3 px-4 text-center">Fast</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">
+              Sources:
+              <a href="https://overchat.ai/ai-hub/gpt-5-2" class="citation-link"
+                >OpenAI</a
+              >,
+              <a
+                href="https://bdtechtalks.com/2025/11/18/google-gemini-3-0-pro/"
+                class="citation-link"
+                >Google</a
+              >,
+              <a
+                href="https://www.anthropic.com/news/claude-sonnet-4-5"
+                class="citation-link"
+                >Anthropic</a
+              >,
+              <a
+                href="https://www.codecademy.com/article/kimi-k-2-5-complete-guide-to-moonshots-ai-model"
+                class="citation-link"
+                >Moonshot AI</a
+              >,
+              <a
+                href="https://felloai.com/the-best-ai-of-november-2025/"
+                class="citation-link"
+                >Meta</a
+              >
+            </p>
+          </div>
+
+          <!-- Capability Rankings -->
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="space-y-6">
+              <h3 class="font-tiempos text-2xl font-bold">
+                Best Overall: Gemini 3 Pro
+              </h3>
+              <div class="bg-blue-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                  <i class="fas fa-crown text-yellow-500 mr-2"></i>
+                  <span class="font-bold">1501 LMArena Elo</span>
+                </div>
+                <p class="text-sm text-gray-700">
+                  First model to break 1500, establishing human preference gold
+                  standard
+                </p>
+              </div>
+
+              <h4 class="font-bold text-lg mb-3">Runners-up</h4>
+              <div class="space-y-2 text-sm">
+                <div>• GPT-5.2 - GDPval leadership (70.9%)</div>
+                <div>• Claude 4.5 Opus - SWE-Bench #1 (80.9%)</div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <h3 class="font-tiempos text-2xl font-bold">
+                Best Cost-Efficiency: Kimi K2.5
+              </h3>
+              <div class="bg-green-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                  <i class="fas fa-dollar-sign text-green-600 mr-2"></i>
+                  <span class="font-bold">$0.60 / 1M tokens</span>
+                </div>
+                <p class="text-sm text-gray-700">
+                  76% cheaper than Claude, 44% than GPT-5.2 with competitive
+                  performance
+                </p>
+              </div>
+
+              <h4 class="font-bold text-lg mb-3">Cost Comparison</h4>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between">
+                  <span>Kimi K2.5</span>
+                  <span class="font-bold text-green-600">$0.60</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>DeepSeek V3.2</span>
+                  <span class="font-bold text-green-600">~$0.42</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>GPT-5.2</span>
+                  <span>$5.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Claude 4.5 Opus</span>
+                  <span class="text-red-600">$15.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SWOT Analysis Visualization -->
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Strategic Positioning Analysis
+            </h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- GPT-5.2 SWOT -->
+              <div class="bg-white p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-3 text-blue-600">GPT-5.2</h4>
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <h5 class="font-semibold text-green-600 mb-1">Strengths</h5>
+                    <p class="text-gray-700">
+                      Knowledge work dominance, ecosystem maturity, perfect math
+                      scores
+                    </p>
+                  </div>
+                  <div>
+                    <h5 class="font-semibold text-red-600 mb-1">Weaknesses</h5>
+                    <p class="text-gray-700">
+                      Higher cost, Microsoft dependency, closed-source
+                      limitations
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gemini 3 Pro SWOT -->
+              <div class="bg-white p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-3 text-indigo-600">
+                  Gemini 3 Pro
+                </h4>
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <h5 class="font-semibold text-green-600 mb-1">Strengths</h5>
+                    <p class="text-gray-700">
+                      Native multimodality, speed leadership, 2B user
+                      distribution
+                    </p>
+                  </div>
+                  <div>
+                    <h5 class="font-semibold text-red-600 mb-1">Weaknesses</h5>
+                    <p class="text-gray-700">
+                      Premium pricing, proprietary lock-in, regulatory scrutiny
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kimi K2.5 SWOT -->
+              <div class="bg-white p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-3 text-green-600">Kimi K2.5</h4>
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <h5 class="font-semibold text-green-600 mb-1">Strengths</h5>
+                    <p class="text-gray-700">
+                      Cost leadership, open-weights, Agent Swarm innovation
+                    </p>
+                  </div>
+                  <div>
+                    <h5 class="font-semibold text-red-600 mb-1">Weaknesses</h5>
+                    <p class="text-gray-700">
+                      Brand recognition, Western market access, infrastructure
+                      dependence
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Breakthrough of the Year -->
+      <section
+        id="breakthrough-year"
+        class="px-8 py-16 bg-gradient-to-br from-indigo-50 to-blue-50"
+      >
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-12">
+            Breakthrough of the Year 2025
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Reliable Autonomous Agents -->
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-robot text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="font-tiempos text-2xl font-bold">
+                  1. Reliable Autonomous Agents
+                </h3>
+              </div>
+
+              <p class="text-gray-700 mb-6">
+                The transition from AI as "assistant" to AI as "agent"—systems
+                capable of operating autonomously for extended periods with
+                reliable decision-making.
+              </p>
+
+              <div class="space-y-4">
+                <div class="border-l-4 border-blue-500 pl-4">
+                  <h4 class="font-semibold mb-1">Claude Computer Use</h4>
+                  <p class="text-sm text-gray-600">
+                    <a
+                      href="https://www.anthropic.com/news/claude-sonnet-4-5"
+                      class="citation-link"
+                      >61.4% OSWorld score</a
+                    >
+                    with 30+ hour autonomous operation and pixel-level desktop
+                    control
+                  </p>
+                </div>
+
+                <div class="border-l-4 border-green-500 pl-4">
+                  <h4 class="font-semibold mb-1">Kimi Agent Swarm</h4>
+                  <p class="text-sm text-gray-600">
+                    <a
+                      href="https://www.codecademy.com/article/kimi-k-2-5-complete-guide-to-moonshots-ai-model"
+                      class="citation-link"
+                      >100 parallel agents</a
+                    >
+                    with 1,500+ coordinated tool calls and 78.4% BrowseComp
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <h5 class="font-semibold text-sm mb-2">Industry Impact</h5>
+                <p class="text-xs text-gray-700">
+                  Transforming knowledge work economics: tasks requiring hours
+                  of human labor can now be delegated to agents with minimal
+                  supervision, redefining human roles from "doers" to "managers
+                  of agents."
+                </p>
+              </div>
+            </div>
+
+            <!-- Human-Expert Reasoning -->
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-brain text-purple-600 text-xl"></i>
+                </div>
+                <h3 class="font-tiempos text-2xl font-bold">
+                  2. Human-Expert Level Reasoning
+                </h3>
+              </div>
+
+              <p class="text-gray-700 mb-6">
+                Models achieved human-expert performance across key benchmarks,
+                forcing the community to develop more challenging evaluation
+                methods.
+              </p>
+
+              <div class="space-y-4">
+                <div
+                  class="flex items-center justify-between p-3 bg-green-50 rounded-lg"
+                >
+                  <span class="font-medium">AIME 2025</span>
+                  <div class="text-right">
+                    <div class="font-bold text-green-600">100.0%</div>
+                    <div class="text-xs text-gray-500">
+                      GPT-5.2 - Perfect Score
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="flex items-center justify-between p-3 bg-blue-50 rounded-lg"
+                >
+                  <span class="font-medium">GDPval</span>
+                  <div class="text-right">
+                    <div class="font-bold text-blue-600">70.9%</div>
+                    <div class="text-xs text-gray-500">
+                      vs Senior Specialists
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="flex items-center justify-between p-3 bg-purple-50 rounded-lg"
+                >
+                  <span class="font-medium">GPQA Diamond</span>
+                  <div class="text-right">
+                    <div class="font-bold text-purple-600">92.4%</div>
+                    <div class="text-xs text-gray-500">PhD-Level Expertise</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 p-4 bg-purple-50 rounded-lg">
+                <h5 class="font-semibold text-sm mb-2">Next Challenge</h5>
+                <p class="text-xs text-gray-700">
+                  <a
+                    href="https://www.kimi.com/blog/kimi-k2-5.html"
+                    class="citation-link"
+                    >Humanity's Last Exam</a
+                  >
+                  with &lt;50% passing rates represents the next frontier for
+                  genuinely superhuman evaluation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test-Time Compute Scaling & Convergence -->
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+              <h3 class="font-tiempos text-xl font-bold mb-4">
+                3. Test-Time Compute Scaling
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Paradigm shift from "train once, infer cheaply" to "train
+                efficiently, infer adaptively" with user-controllable thinking
+                budgets.
+              </p>
+
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Extended Thinking</span>
+                  <span class="font-bold text-blue-600">8K-96K tokens</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Quality Gains</span>
+                  <span class="font-bold text-green-600">10-30%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Transparency</span>
+                  <span class="font-bold text-purple-600"
+                    >Visible/Adjustable</span
+                  >
+                </div>
+              </div>
+
+              <p class="text-xs text-gray-500 mt-4">
+                Enables dynamic latency-quality trade-offs and auditability of
+                reasoning processes.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+              <h3 class="font-tiempos text-xl font-bold mb-4">
+                4. Open-Closed Convergence
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Performance gap narrowed to &lt;5% while open-weights models
+                achieved 10-100x cost advantage.
+              </p>
+
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Performance Gap</span>
+                  <span class="font-bold text-green-600">&lt;5%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Cost Advantage</span>
+                  <span class="font-bold text-green-600">10-100x</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">MoE Activation</span>
+                  <span class="font-bold text-blue-600">3.2-5.5%</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-gray-500 mt-4">
+                Sparse architectures democratized frontier capabilities,
+                challenging proprietary advantages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Market Positioning -->
+      <section id="market-positioning" class="px-8 py-16 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-12">
+            Market Positioning & Ecosystem
+          </h2>
+
+          <!-- Open Source vs Closed Model Dynamics -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Open Source vs Closed Model Dynamics
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="bg-green-50 p-6 rounded-lg">
+                <h4 class="font-bold text-lg mb-4 text-green-700">
+                  Meta Strategy
+                </h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Ecosystem dominance through infrastructure control and partner
+                  distribution
+                </p>
+                <div class="text-lg font-bold text-green-600">10M context</div>
+                <div class="text-xs text-gray-500">Llama 4 Scout</div>
+              </div>
+
+              <div class="bg-blue-50 p-6 rounded-lg">
+                <h4 class="font-bold text-lg mb-4 text-blue-700">
+                  Moonshot Disruption
+                </h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Price disruption with frontier performance and open-weights
+                  availability
+                </p>
+                <div class="text-lg font-bold text-blue-600">$0.60/1M</div>
+                <div class="text-xs text-gray-500">76% cheaper than Claude</div>
+              </div>
+
+              <div class="bg-purple-50 p-6 rounded-lg">
+                <h4 class="font-bold text-lg mb-4 text-purple-700">
+                  Stability Specialization
+                </h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Creative media focus with comprehensive generative pipeline
+                </p>
+                <div class="text-lg font-bold text-purple-600">Full Stack</div>
+                <div class="text-xs text-gray-500">Image, video, 3D, audio</div>
+              </div>
+            </div>
+
+            <div class="pull-quote">
+              "The convergence of open-weight and closed-weight performance—with
+              gaps narrowing to &lt;5%—has fundamentally altered the competitive
+              landscape, forcing proprietary players to differentiate through
+              integration and reliability rather than raw performance."
+            </div>
+          </div>
+
+          <!-- API Pricing Wars -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              API Pricing Wars & Accessibility
+            </h3>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b-2 border-gray-200">
+                    <th class="text-left py-3 px-4">Tier</th>
+                    <th class="text-left py-3 px-4">Model</th>
+                    <th class="text-right py-3 px-4">Input Price</th>
+                    <th class="text-right py-3 px-4">Output Price</th>
+                    <th class="text-left py-3 px-4">Use Case</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  <tr class="bg-green-50">
+                    <td class="py-3 px-4 font-semibold">Ultra-Budget</td>
+                    <td class="py-3 px-4">Cohere R7B</td>
+                    <td class="py-3 px-4 text-right font-bold text-green-600">
+                      $0.0375
+                    </td>
+                    <td class="py-3 px-4 text-right">~$0.15</td>
+                    <td class="py-3 px-4">High-volume, low-complexity</td>
+                  </tr>
+                  <tr class="bg-blue-50">
+                    <td class="py-3 px-4 font-semibold">Budget</td>
+                    <td class="py-3 px-4">DeepSeek V3.2</td>
+                    <td class="py-3 px-4 text-right font-bold text-blue-600">
+                      ~$0.42
+                    </td>
+                    <td class="py-3 px-4 text-right">~$1.68</td>
+                    <td class="py-3 px-4">Cost-sensitive, latency-tolerant</td>
+                  </tr>
+                  <tr class="bg-yellow-50">
+                    <td class="py-3 px-4 font-semibold">Value</td>
+                    <td class="py-3 px-4">Kimi K2.5</td>
+                    <td class="py-3 px-4 text-right font-bold text-yellow-600">
+                      $0.60
+                    </td>
+                    <td class="py-3 px-4 text-right font-bold text-yellow-600">
+                      $2.50
+                    </td>
+                    <td class="py-3 px-4">Frontier performance, 76% cheaper</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-semibold">Standard</td>
+                    <td class="py-3 px-4">GPT-5.1/5.2</td>
+                    <td class="py-3 px-4 text-right">$5.00</td>
+                    <td class="py-3 px-4 text-right">$15.00</td>
+                    <td class="py-3 px-4">Knowledge work, enterprise</td>
+                  </tr>
+                  <tr class="bg-red-50">
+                    <td class="py-3 px-4 font-semibold">Ultra-Premium</td>
+                    <td class="py-3 px-4">Claude 4.5 Opus</td>
+                    <td class="py-3 px-4 text-right font-bold text-red-600">
+                      $15.00
+                    </td>
+                    <td class="py-3 px-4 text-right font-bold text-red-600">
+                      $75.00
+                    </td>
+                    <td class="py-3 px-4">
+                      Maximum reliability, safety-critical
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-xs text-gray-500 mt-2">
+              Sources:
+              <a
+                href="https://collabnix.com/the-top-10-ai-models-every-developer-should-know-in-2025-a-comprehensive-guide/"
+                class="citation-link"
+                >Cohere</a
+              >,
+              <a href="https://overchat.ai/ai-hub/gpt-5-2" class="citation-link"
+                >OpenAI</a
+              >,
+              <a
+                href="https://www.codecademy.com/article/kimi-k-2-5-complete-guide-to-moonshots-ai-model"
+                class="citation-link"
+                >Moonshot AI</a
+              >,
+              <a
+                href="https://www.anthropic.com/news/claude-sonnet-4-5"
+                class="citation-link"
+                >Anthropic</a
+              >
+            </p>
+          </div>
+
+          <!-- Enterprise Adoption Trends -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Enterprise Adoption Trends
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-bold text-lg mb-4">Deployment Evolution</h4>
+                <div class="space-y-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                    <span class="text-sm"
+                      ><strong>2024:</strong> Experimentation & POCs</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-4">
+                    <div class="w-3 h-3 bg-blue-400 rounded-full"></div>
+                    <span class="text-sm"
+                      ><strong>2025:</strong> Production agentic workflows</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-4">
+                    <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
+                    <span class="text-sm"
+                      ><strong>2026:</strong> Autonomous operations</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-lg mb-4">Success Metrics</h4>
+                <div class="space-y-3">
+                  <div class="flex justify-between">
+                    <span class="text-sm">Business Value</span>
+                    <i class="fas fa-arrow-up text-green-500"></i>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-sm">Safety & Compliance</span>
+                    <i class="fas fa-arrow-up text-green-500"></i>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-sm">Integration Depth</span>
+                    <i class="fas fa-arrow-up text-green-500"></i>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-sm">Raw Performance</span>
+                    <i class="fas fa-arrow-down text-orange-500"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Geographic Distribution -->
+          <div>
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Geographic Distribution
+            </h3>
+
+            <div class="grid md:grid-cols-4 gap-6">
+              <div class="bg-blue-50 p-4 rounded-lg">
+                <h4 class="font-bold text-blue-700 mb-3">United States</h4>
+                <p class="text-sm text-gray-700 mb-2">
+                  Frontier research leadership, venture capital depth,
+                  enterprise adoption
+                </p>
+                <div class="text-xs space-y-1">
+                  <div>• OpenAI, Anthropic, Google</div>
+                  <div>• Innovation speed focus</div>
+                  <div>• Regulatory scrutiny</div>
+                </div>
+              </div>
+
+              <div class="bg-red-50 p-4 rounded-lg">
+                <h4 class="font-bold text-red-700 mb-3">China</h4>
+                <p class="text-sm text-gray-700 mb-2">
+                  Cost-efficient innovation, constraint-driven creativity,
+                  Global South expansion
+                </p>
+                <div class="text-xs space-y-1">
+                  <div>• Moonshot AI, DeepSeek</div>
+                  <div>• Efisiensi, open-weights</div>
+                  <div>• Export restrictions</div>
+                </div>
+              </div>
+
+              <div class="bg-green-50 p-4 rounded-lg">
+                <h4 class="font-bold text-green-700 mb-3">Europe</h4>
+                <p class="text-sm text-gray-700 mb-2">
+                  Regulatory compliance, sovereign AI, responsible deployment
+                </p>
+                <div class="text-xs space-y-1">
+                  <div>• Mistral, Cohere</div>
+                  <div>• AI Act compliance</div>
+                  <div>• Innovation speed gap</div>
+                </div>
+              </div>
+
+              <div class="bg-yellow-50 p-4 rounded-lg">
+                <h4 class="font-bold text-yellow-700 mb-3">Emerging Markets</h4>
+                <p class="text-sm text-gray-700 mb-2">
+                  Price sensitivity, data sovereignty, self-hosting preference
+                </p>
+                <div class="text-xs space-y-1">
+                  <div>• Open-source adopters</div>
+                  <div>• Cost minimization</div>
+                  <div>• Infrastructure gaps</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Forward Looking -->
+      <section id="forward-looking" class="px-8 py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-tiempos text-4xl font-bold mb-12">
+            Forward Looking – Predictions H2 2025-2026
+          </h2>
+
+          <!-- Standard Capabilities -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Standard Capabilities Becoming Norma
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-4 text-blue-600">
+                  Multimodal Integration
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">Status 2025</span>
+                    <span class="text-sm font-medium text-blue-600"
+                      >Frontier Standard</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">Prediction 2026</span>
+                    <span class="text-sm font-bold text-green-600"
+                      >Universal Expectation</span
+                    >
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">
+                  Native multimodality becomes table stakes for all frontier
+                  models
+                </p>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-4 text-purple-600">
+                  Context Windows
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">Status 2025</span>
+                    <span class="text-sm font-medium text-purple-600"
+                      >Premium Feature</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">Prediction 2026</span>
+                    <span class="text-sm font-bold text-green-600"
+                      >1M+ Default</span
+                    >
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">
+                  1M+ context becomes standard for enterprise models
+                </p>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-4 text-green-600">
+                  Agentic Capabilities
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">Status 2025</span>
+                    <span class="text-sm font-medium text-green-600"
+                      >Differentiator</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">Prediction 2026</span>
+                    <span class="text-sm font-bold text-green-600"
+                      >Baseline Expectation</span
+                    >
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">
+                  Tool use and autonomous operation become standard features
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Convergence vs Divergence -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Convergence vs Divergence Trends
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-4 text-blue-600">
+                  Convergence Trends
+                </h4>
+                <div class="space-y-4">
+                  <div class="border-l-4 border-blue-500 pl-4">
+                    <h5 class="font-semibold mb-1">Architecture</h5>
+                    <p class="text-sm text-gray-700">
+                      MoE dominance &gt;90% with sparse activation &lt;3%
+                      becoming norm
+                    </p>
+                  </div>
+                  <div class="border-l-4 border-blue-500 pl-4">
+                    <h5 class="font-semibold mb-1">Performance</h5>
+                    <p class="text-sm text-gray-700">
+                      &lt;3% gap between top 5 models, differentiation shifts to
+                      reliability and integration
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-bold text-lg mb-4 text-orange-600">
+                  Divergence Trends
+                </h4>
+                <div class="space-y-4">
+                  <div class="border-l-4 border-orange-500 pl-4">
+                    <h5 class="font-semibold mb-1">Use Cases</h5>
+                    <p class="text-sm text-gray-700">
+                      Specialized models for legal, medical, scientific, and
+                      creative domains
+                    </p>
+                  </div>
+                  <div class="border-l-4 border-orange-500 pl-4">
+                    <h5 class="font-semibold mb-1">Business Models</h5>
+                    <p class="text-sm text-gray-700">
+                      Fragmentation between API services, open-weights, and
+                      hybrid approaches
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AGI Timeline Updates -->
+          <div class="mb-12">
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              AGI Timeline Updates
+            </h3>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center">
+                  <div
+                    class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                  </div>
+                  <h4 class="font-bold text-lg mb-2">Benchmark Performance</h4>
+                  <p class="text-sm text-gray-700 mb-2">
+                    Human-level on MMLU, GPQA, AIME
+                  </p>
+                  <div class="text-lg font-bold text-green-600">
+                    Achieved 2025
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <div
+                    class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <i class="fas fa-chart-line text-blue-600 text-xl"></i>
+                  </div>
+                  <h4 class="font-bold text-lg mb-2">ARC-AGI-2</h4>
+                  <p class="text-sm text-gray-700 mb-2">
+                    Abstract reasoning benchmark
+                  </p>
+                  <div class="text-sm font-bold text-blue-600">
+                    86.2% → 90%+ predicted 2026
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <div
+                    class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <i
+                      class="fas fa-graduation-cap text-purple-600 text-xl"
+                    ></i>
+                  </div>
+                  <h4 class="font-bold text-lg mb-2">Humanity's Last Exam</h4>
+                  <p class="text-sm text-gray-700 mb-2">
+                    Expert-level across domains
+                  </p>
+                  <div class="text-sm font-bold text-purple-600">
+                    50%+ predicted 2026
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 p-4 bg-yellow-50 rounded-lg">
+                <h5 class="font-semibold text-sm mb-2">Regulatory Response</h5>
+                <p class="text-xs text-gray-700">
+                  AGI moratorium discussions anticipated in multiple
+                  jurisdictions following first credible AGI claims, with EU and
+                  China potentially leading regulatory frameworks.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Critical Uncertainties -->
+          <div>
+            <h3 class="font-tiempos text-2xl font-bold mb-6">
+              Critical Uncertainties
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg text-orange-600">
+                  Compute Availability
+                </h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    <span class="text-green-600 font-medium">Optimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Scaling laws continue, H100 successors</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                    <span class="text-red-600 font-medium">Pessimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Plateau, cost stagnation, access inequality</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg text-orange-600">
+                  Regulatory Fragmentation
+                </h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    <span class="text-green-600 font-medium">Optimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Harmonized global framework</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                    <span class="text-red-600 font-medium">Pessimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Balkanized markets, compliance burden</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg text-orange-600">
+                  Economic Sustainability
+                </h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    <span class="text-green-600 font-medium">Optimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Premium pricing supports R&D</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                    <span class="text-red-600 font-medium">Pessimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Race to bottom, innovation starvation</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg text-orange-600">
+                  Safety Incidents
+                </h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    <span class="text-green-600 font-medium">Optimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Proactive prevention, responsible deployment</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                    <span class="text-red-600 font-medium">Pessimistic:</span>
+                    <span class="text-gray-700 ml-2"
+                      >Major failure triggers global shutdown</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="px-8 py-8 bg-gray-900 text-white">
+        <div class="max-w-6xl mx-auto text-center">
+          <p class="text-sm text-gray-400">
+            This analysis is based on publicly available information and
+            benchmark data as of December 2025. All performance metrics and
+            pricing information are sourced from official company reports and
+            independent evaluations.
+          </p>
+          <div class="mt-4 text-xs text-gray-500">
+            <span class="mr-4"
+              >Analysis Framework: Deep Research AI Landscape 2025</span
+            >
+            <span
+              >Data Sources: Artificial Analysis, OpenAI, Google DeepMind,
+              Anthropic, Moonshot AI</span
+            >
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Initialize Mermaid with custom configuration
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "default",
+        themeVariables: {
+          primaryColor: "#1a1a2e",
+          primaryTextColor: "#ffffff",
+          primaryBorderColor: "#16213e",
+          lineColor: "#e94560",
+          secondaryColor: "#f5f5f5",
+          tertiaryColor: "#ffffff",
+          background: "#ffffff",
+          mainBkg: "#1a1a2e",
+          secondBkg: "#16213e",
+          tertiaryColor: "#0f3460",
+        },
+        flowchart: {
+          useMaxWidth: true,
+          htmlLabels: true,
+          curve: "basis",
+        },
+        fontFamily: "Inter, sans-serif",
+        fontSize: "14px",
+      });
+
+      // Initialize Mermaid Controls for zoom and pan
+      function initializeMermaidControls() {
+        const containers = document.querySelectorAll(".mermaid-container");
+
+        containers.forEach((container) => {
+          const mermaidElement = container.querySelector(".mermaid");
+          let scale = 1;
+          let isDragging = false;
+          let startX,
+            startY,
+            translateX = 0,
+            translateY = 0;
+
+          // 触摸相关状态
+          let isTouch = false;
+          let touchStartTime = 0;
+          let initialDistance = 0;
+          let initialScale = 1;
+          let isPinching = false;
+
+          // Zoom controls
+          const zoomInBtn = container.querySelector(".zoom-in");
+          const zoomOutBtn = container.querySelector(".zoom-out");
+          const resetBtn = container.querySelector(".reset-zoom");
+          const fullscreenBtn = container.querySelector(".fullscreen");
+
+          function updateTransform() {
+            mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+            if (scale > 1) {
+              container.classList.add("zoomed");
+            } else {
+              container.classList.remove("zoomed");
+            }
+
+            mermaidElement.style.cursor = isDragging ? "grabbing" : "grab";
+          }
+
+          if (zoomInBtn) {
+            zoomInBtn.addEventListener("click", () => {
+              scale = Math.min(scale * 1.25, 4);
+              updateTransform();
+            });
+          }
+
+          if (zoomOutBtn) {
+            zoomOutBtn.addEventListener("click", () => {
+              scale = Math.max(scale / 1.25, 0.3);
+              if (scale <= 1) {
+                translateX = 0;
+                translateY = 0;
+              }
+              updateTransform();
+            });
+          }
+
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              scale = 1;
+              translateX = 0;
+              translateY = 0;
+              updateTransform();
+            });
+          }
+
+          if (fullscreenBtn) {
+            fullscreenBtn.addEventListener("click", () => {
+              if (container.requestFullscreen) {
+                container.requestFullscreen();
+              } else if (container.webkitRequestFullscreen) {
+                container.webkitRequestFullscreen();
+              } else if (container.msRequestFullscreen) {
+                container.msRequestFullscreen();
+              }
+            });
+          }
+
+          // Mouse Events
+          mermaidElement.addEventListener("mousedown", (e) => {
+            if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+            isDragging = true;
+            startX = e.clientX - translateX;
+            startY = e.clientY - translateY;
+            mermaidElement.style.cursor = "grabbing";
+            updateTransform();
+            e.preventDefault();
+          });
+
+          document.addEventListener("mousemove", (e) => {
+            if (isDragging && !isTouch) {
+              translateX = e.clientX - startX;
+              translateY = e.clientY - startY;
+              updateTransform();
+            }
+          });
+
+          document.addEventListener("mouseup", () => {
+            if (isDragging && !isTouch) {
+              isDragging = false;
+              mermaidElement.style.cursor = "grab";
+              updateTransform();
+            }
+          });
+
+          document.addEventListener("mouseleave", () => {
+            if (isDragging && !isTouch) {
+              isDragging = false;
+              mermaidElement.style.cursor = "grab";
+              updateTransform();
+            }
+          });
+
+          // 获取两点之间的距离
+          function getTouchDistance(touch1, touch2) {
+            return Math.hypot(
+              touch2.clientX - touch1.clientX,
+              touch2.clientY - touch1.clientY,
+            );
+          }
+
+          // Touch Events - 触摸事件处理
+          mermaidElement.addEventListener(
+            "touchstart",
+            (e) => {
+              isTouch = true;
+              touchStartTime = Date.now();
+
+              if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+              } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+              }
+
+              e.preventDefault();
+            },
+            { passive: false },
+          );
+
+          mermaidElement.addEventListener(
+            "touchmove",
+            (e) => {
+              if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+              } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                  const newScale = Math.min(
+                    Math.max(
+                      initialScale * (currentDistance / initialDistance),
+                      0.3,
+                    ),
+                    4,
+                  );
+                  scale = newScale;
+                  updateTransform();
+                }
+              }
+
+              e.preventDefault();
+            },
+            { passive: false },
+          );
+
+          mermaidElement.addEventListener("touchend", (e) => {
+            // 重置状态
+            if (e.touches.length === 0) {
+              isDragging = false;
+              isPinching = false;
+              initialDistance = 0;
+
+              // 延迟重置isTouch，避免鼠标事件立即触发
+              setTimeout(() => {
+                isTouch = false;
+              }, 100);
+            } else if (e.touches.length === 1 && isPinching) {
+              // 从双指变为单指，切换为拖动模式
+              isPinching = false;
+              isDragging = true;
+
+              const touch = e.touches[0];
+              startX = touch.clientX - translateX;
+              startY = touch.clientY - translateY;
+            }
+
+            updateTransform();
+          });
+
+          mermaidElement.addEventListener("touchcancel", (e) => {
+            isDragging = false;
+            isPinching = false;
+            initialDistance = 0;
+
+            setTimeout(() => {
+              isTouch = false;
+            }, 100);
+
+            updateTransform();
+          });
+
+          // Enhanced wheel zoom with better center point handling
+          container.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const rect = container.getBoundingClientRect();
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+            // Adjust translation to zoom towards center
+            if (newScale !== scale) {
+              const scaleDiff = newScale / scale;
+              translateX = translateX * scaleDiff;
+              translateY = translateY * scaleDiff;
+              scale = newScale;
+
+              if (scale <= 1) {
+                translateX = 0;
+                translateY = 0;
+              }
+
+              updateTransform();
+            }
+          });
+
+          // Initialize display
+          updateTransform();
+        });
+      }
+
+      // Initialize the mermaid controls
+      initializeMermaidControls();
+
+      // Mobile TOC Toggle
+      const tocToggle = document.getElementById("toc-toggle");
+      const toc = document.getElementById("toc");
+
+      tocToggle?.addEventListener("click", () => {
+        toc.classList.toggle("open");
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+            // Close mobile TOC if open
+            toc.classList.remove("open");
+          }
+        });
+      });
+
+      // Close mobile TOC when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          window.innerWidth <= 1024 &&
+          !toc.contains(e.target) &&
+          !tocToggle.contains(e.target)
+        ) {
+          toc.classList.remove("open");
+        }
+      });
+
+      // Highlight active section in TOC
+      const observerOptions = {
+        root: null,
+        rootMargin: "-20% 0px -70% 0px",
+        threshold: 0,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute("id");
+          const navLink = document.querySelector(`a[href="#${id}"]`);
+          if (navLink) {
+            if (entry.isIntersecting) {
+              document.querySelectorAll("#toc a").forEach((link) => {
+                link.classList.remove("font-bold", "text-indigo-600");
+                link.classList.add("text-gray-600");
+              });
+              navLink.classList.add("font-bold", "text-indigo-600");
+              navLink.classList.remove("text-gray-600");
+            }
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll("section[id]").forEach((section) => {
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
